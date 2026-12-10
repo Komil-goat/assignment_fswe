@@ -1,5 +1,5 @@
 import { formatAge, hoursSince } from "./format.js";
-import { isOverdueFor } from "./week.js";
+import { isOverdueAge } from "./week.js";
 
 const statusRank = {
   open: 1,
@@ -58,7 +58,7 @@ export function buildMaintenanceReport(requests, nowText) {
       done += 1;
     }
 
-    if (isOverdueFor(item.createdAt, nowText, item.status)) {
+    if (isOverdueAge(age, item.status)) {
       overdue += 1;
     }
 
