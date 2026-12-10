@@ -1,28 +1,18 @@
 import { formatAge, hoursSince } from "./format.js";
+import {
+  HIGH_PRIORITY_AGE_HOURS,
+  IMPACT,
+  MEDIUM_PRIORITY_AGE_HOURS,
+  PRIORITY_LABELS,
+  PRIORITY_RANK,
+  STATUS,
+  STATUS_LABELS,
+  STATUS_RANK,
+} from "./policy.js";
 import { isOverdueAge } from "./week.js";
 
-const statusRank = {
-  open: 1,
-  "in-progress": 2,
-  blocked: 3,
-  review: 4,
-  done: 5,
-};
-
 function statusLabel(st) {
-  if (st === "in-progress") {
-    return "In progress";
-  }
-  if (st === "blocked") {
-    return "Blocked";
-  }
-  if (st === "review") {
-    return "Review";
-  }
-  if (st === "done") {
-    return "Done";
-  }
-  return "Open";
+  return STATUS_LABELS[st] ?? STATUS_LABELS[STATUS.OPEN];
 }
 
 function calculateRequestAgeHours(item, nowText) {
@@ -35,11 +25,11 @@ function calculateRequestAgeHours(item, nowText) {
 
 function createInitialStatusCounts() {
   return {
-    open: 0,
-    "in-progress": 0,
-    blocked: 0,
-    review: 0,
-    done: 0,
+    [STATUS.OPEN]: 0,
+    [STATUS.IN_PROGRESS]: 0,
+    [STATUS.BLOCKED]: 0,
+    [STATUS.REVIEW]: 0,
+    [STATUS.DONE]: 0,
   };
 }
 
@@ -66,14 +56,14 @@ function countRequests(requests, nowText) {
 
 function determinePriority(item, age) {
   let x;
-  if (item.impact === "high") {
-    x = "HIGH";
-  } else if (age >= 72) {
-    x = "HIGH";
-  } else if (item.impact === "medium" || age >= 24) {
-    x = "MEDIUM";
+  if (item.impact === IMPACT.HIGH) {
+    x = PRIORITY_LABELS.HIGH;
+  } else if (age >= HIGH_PRIORITY_AGE_HOURS) {
+    x = PRIORITY_LABELS.HIGH;
+  } else if (item.impact === IMPACT.MEDIUM || age >= MEDIUM_PRIORITY_AGE_HOURS) {
+    x = PRIORITY_LABELS.MEDIUM;
   } else {
-    x = "LOW";
+    x = PRIORITY_LABELS.LOW;
   }
   return x;
 }
@@ -85,7 +75,7 @@ function toPrioritizedEntry(item, nowText) {
   return {
     id: item.id,
     priority: x,
-    priorityRank: x === "HIGH" ? 3 : x === "MEDIUM" ? 2 : 1,
+    priorityRank: PRIORITY_RANK[x],
     age,
     status: item.status,
     title: item.title,
@@ -103,7 +93,7 @@ function compareEntries(left, right) {
   if (left.age !== right.age) {
     return right.age - left.age;
   }
-  return statusRank[left.status] - statusRank[right.status];
+  return STATUS_RANK[left.status] - STATUS_RANK[right.status];
 }
 
 function sortRequestsByPriority(entries) {
@@ -115,11 +105,11 @@ function formatSummaryLines(counts) {
   return [
     "MAINTENANCE REPORT",
     `Total: ${n}`,
-    `Open: ${statusCounts.open}`,
-    `In progress: ${statusCounts["in-progress"]}`,
-    `Blocked: ${statusCounts.blocked}`,
-    `Review: ${statusCounts.review}`,
-    `Done: ${statusCounts.done}`,
+    `${STATUS_LABELS[STATUS.OPEN]}: ${statusCounts[STATUS.OPEN]}`,
+    `${STATUS_LABELS[STATUS.IN_PROGRESS]}: ${statusCounts[STATUS.IN_PROGRESS]}`,
+    `${STATUS_LABELS[STATUS.BLOCKED]}: ${statusCounts[STATUS.BLOCKED]}`,
+    `${STATUS_LABELS[STATUS.REVIEW]}: ${statusCounts[STATUS.REVIEW]}`,
+    `${STATUS_LABELS[STATUS.DONE]}: ${statusCounts[STATUS.DONE]}`,
     `Overdue: ${overdue}`,
     "--",
   ];

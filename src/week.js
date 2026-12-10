@@ -1,11 +1,12 @@
 import { hoursSince } from "./format.js";
+import { OVERDUE_AGE_HOURS, STATUS } from "./policy.js";
 
 export function isOverdueAge(ageHours, status) {
-  if (status === "done" || Number.isNaN(ageHours)) {
+  if (status === STATUS.DONE || Number.isNaN(ageHours)) {
     return false;
   }
 
-  return ageHours >= 24;
+  return ageHours >= OVERDUE_AGE_HOURS;
 }
 
 export function isOverdueFor(createdAt, nowText, status) {
