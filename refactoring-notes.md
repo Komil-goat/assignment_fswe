@@ -76,3 +76,11 @@ All refactors were committed sequentially on `refactor/code-improvement` with `n
 | `npm test` | 4/4 passed (`test/report.test.js`) | **9/9 passed** (4 starter + 5 unit test suites in `test/refactor.test.js`) | [`evidence/before-test.txt`](evidence/before-test.txt), [`evidence/after-test.txt`](evidence/after-test.txt) |
 | `npm start` | 16-line `MAINTENANCE REPORT` | **Byte-for-byte identical** (0 diff bytes; matching SHA-256) | [`evidence/before-cli.txt`](evidence/before-cli.txt), [`evidence/after-cli.txt`](evidence/after-cli.txt), [`evidence/cli-comparison.txt`](evidence/cli-comparison.txt) |
 | Starter tests/config | Unmodified | `test/report.test.js`, `data/requests.json`, `eslint.config.js`, `package.json` unchanged | [`evidence/verification-summary.txt`](evidence/verification-summary.txt) |
+
+---
+
+## 5. Repository & Pull Request Evidence
+
+- **GitHub Pull Request**: `https://github.com/Komil-goat/assignment_fswe/pull/1` (`refactor/code-improvement` merged into `main`)
+- **Pull Request Screenshot**: [`evidence/github-pr.jpg`](evidence/github-pr.jpg)
+- **Commit History Screenshot**: [`evidence/github-commits.jpg`](evidence/github-commits.jpg)
