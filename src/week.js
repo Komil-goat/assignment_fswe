@@ -1,14 +1,14 @@
+import { hoursSince } from "./format.js";
+import { OVERDUE_AGE_HOURS, STATUS } from "./policy.js";
+
+export function isOverdueAge(ageHours, status) {
+  if (status === STATUS.DONE || Number.isNaN(ageHours)) {
+    return false;
+  }
+
+  return ageHours >= OVERDUE_AGE_HOURS;
+}
+
 export function isOverdueFor(createdAt, nowText, status) {
-  if (status === "done") {
-    return false;
-  }
-
-  const a = new Date(createdAt);
-  const b = new Date(nowText);
-
-  if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime())) {
-    return false;
-  }
-
-  return (b.getTime() - a.getTime()) / 3600000 >= 24;
+  return isOverdueAge(hoursSince(createdAt, nowText), status);
 }

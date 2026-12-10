@@ -1,0 +1,21 @@
+
+> cs360-assignment6-starter@1.0.0 test
+> node --test
+
+✔ hoursSince floors whole hours, clamps future dates, and returns NaN on invalid input (1.241167ms)
+✔ isOverdueAge and isOverdueFor respect the 24h threshold, done status, and invalid dates (0.222667ms)
+✔ priority predicates and determinePriority classify impact and age thresholds (0.148166ms)
+✔ sortRequestsByPriority breaks ties by priorityRank, ageHours, then statusRank (0.731209ms)
+✔ countRequests and buildMaintenanceReport handle empty lists and reject non-array inputs (0.476125ms)
+✔ the sample report keeps its current text (1.525916ms)
+✔ a high-impact request is high priority even when it is new (0.198584ms)
+✔ done requests do not count as overdue (0.108458ms)
+✔ an invalid date identifies the request (0.303375ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74.019958
