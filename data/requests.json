@@ -1,0 +1,44 @@
+[
+  {
+    "id": "MR-104",
+    "title": "Printer queue is stuck",
+    "createdAt": "2026-11-24T07:00:00Z",
+    "status": "open",
+    "impact": "high"
+  },
+  {
+    "id": "MR-101",
+    "title": "Projector flickers",
+    "createdAt": "2026-11-23T09:00:00Z",
+    "status": "in-progress",
+    "impact": "medium"
+  },
+  {
+    "id": "MR-102",
+    "title": "Replace corridor light",
+    "createdAt": "2026-11-20T10:00:00Z",
+    "status": "blocked",
+    "impact": "high"
+  },
+  {
+    "id": "MR-103",
+    "title": "Repair desk drawer",
+    "createdAt": "2026-11-21T08:00:00Z",
+    "status": "done",
+    "impact": "low"
+  },
+  {
+    "id": "MR-105",
+    "title": "Update lab poster",
+    "createdAt": "2026-11-24T10:00:00Z",
+    "status": "open",
+    "impact": "low"
+  },
+  {
+    "id": "MR-106",
+    "title": "Replace broken chair",
+    "createdAt": "2026-11-22T16:00:00Z",
+    "status": "review",
+    "impact": "medium"
+  }
+]

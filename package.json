@@ -1,0 +1,14 @@
+{
+  "name": "cs360-assignment6-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint src test",
+    "test": "node --test",
+    "start": "node src/cli.js --input data/requests.json --now 2026-11-24T12:00:00Z"
+  },
+  "devDependencies": {
+    "eslint": "^10.15.0"
+  }
+}
