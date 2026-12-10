@@ -1,0 +1,19 @@
+
+> cs360-assignment6-starter@1.0.0 start
+> node src/cli.js --input data/requests.json --now 2026-11-24T12:00:00Z
+
+MAINTENANCE REPORT
+Total: 6
+Open: 2
+In progress: 1
+Blocked: 1
+Review: 1
+Done: 1
+Overdue: 3
+--
+MR-102 | HIGH | Blocked | 98h | Replace corridor light
+MR-103 | HIGH | Done | 76h | Repair desk drawer
+MR-104 | HIGH | Open | 5h | Printer queue is stuck
+MR-106 | MEDIUM | Review | 44h | Replace broken chair
+MR-101 | MEDIUM | In progress | 27h | Projector flickers
+MR-105 | LOW | Open | 2h | Update lab poster

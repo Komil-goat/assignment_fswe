@@ -1,0 +1,3 @@
+CLI diff bytes: 0
+f43088c81f7b56f8c8ab1654ce45080cf6acce4a17ac3444242aad4570203f0c  evidence/before-cli.txt
+f43088c81f7b56f8c8ab1654ce45080cf6acce4a17ac3444242aad4570203f0c  evidence/after-cli.txt

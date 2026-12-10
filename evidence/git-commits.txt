@@ -1,0 +1,19 @@
+b2e0a50 test: add unit tests for shared helpers, predicates, sorting, and edge cases
+ test/refactor.test.js | 106 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 106 insertions(+)
+1c828c2 refactor(RF-04): replace unclear names and introduce named priority predicates
+ src/report.js | 112 +++++++++++++++++++++++++++++++---------------------------
+ 1 file changed, 60 insertions(+), 52 deletions(-)
+1ba939a refactor(RF-03): extract thresholds, ranks, and labels into src/policy.js
+ src/policy.js | 45 ++++++++++++++++++++++++++++++++++++++
+ src/report.js | 70 +++++++++++++++++++++++++----------------------------------
+ src/week.js   |  5 +++--
+ 3 files changed, 78 insertions(+), 42 deletions(-)
+464d199 refactor(RF-02): split buildMaintenanceReport into counting, priority, sorting, and formatting steps
+ src/report.js | 179 +++++++++++++++++++++++++++++++++++-----------------------
+ 1 file changed, 107 insertions(+), 72 deletions(-)
+c16adb8 refactor(RF-01): unify duplicated date calculation in shared hoursSince helper
+ src/format.js | 11 +++++++----
+ src/report.js |  4 ++--
+ src/week.js   | 17 ++++++++---------
+ 3 files changed, 17 insertions(+), 15 deletions(-)

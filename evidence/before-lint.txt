@@ -1,0 +1,22 @@
+
+> cs360-assignment6-starter@1.0.0 lint
+> eslint src test
+
+
+/Users/Komil/Downloads/cs360-assignment6-starter/src/format.js
+  9:68  warning  No magic number: 3600000  no-magic-numbers
+
+/Users/Komil/Downloads/cs360-assignment6-starter/src/report.js
+  28:8   warning  Function 'buildMaintenanceReport' has too many lines (81). Maximum allowed is 40       max-lines-per-function
+  28:8   warning  Function 'buildMaintenanceReport' has too many statements (44). Maximum allowed is 18  max-statements
+  28:8   warning  Function 'buildMaintenanceReport' has a complexity of 17. Maximum allowed is 6         complexity
+  68:23  warning  No magic number: 72                                                                    no-magic-numbers
+  70:51  warning  No magic number: 24                                                                    no-magic-numbers
+  79:36  warning  No magic number: 3                                                                     no-magic-numbers
+
+/Users/Komil/Downloads/cs360-assignment6-starter/src/week.js
+  13:40  warning  No magic number: 3600000  no-magic-numbers
+  13:51  warning  No magic number: 24       no-magic-numbers
+
+✖ 9 problems (0 errors, 9 warnings)
+

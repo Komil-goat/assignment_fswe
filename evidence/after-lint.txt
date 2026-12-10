@@ -1,0 +1,4 @@
+
+> cs360-assignment6-starter@1.0.0 lint
+> eslint src test
+
