@@ -11,16 +11,16 @@ import {
 } from "./policy.js";
 import { isOverdueAge } from "./week.js";
 
-function statusLabel(st) {
-  return STATUS_LABELS[st] ?? STATUS_LABELS[STATUS.OPEN];
+function getStatusLabel(status) {
+  return STATUS_LABELS[status] ?? STATUS_LABELS[STATUS.OPEN];
 }
 
-function calculateRequestAgeHours(item, nowText) {
-  const age = hoursSince(item.createdAt, nowText);
-  if (Number.isNaN(age)) {
-    throw new Error(`Invalid date in request ${item.id}`);
+function calculateRequestAgeHours(request, nowText) {
+  const ageHours = hoursSince(request.createdAt, nowText);
+  if (Number.isNaN(ageHours)) {
+    throw new Error(`Invalid date in request ${request.id}`);
   }
-  return age;
+  return ageHours;
 }
 
 function createInitialStatusCounts() {
@@ -33,78 +33,86 @@ function createInitialStatusCounts() {
   };
 }
 
-function countRequests(requests, nowText) {
+export function countRequests(requests, nowText) {
   const statusCounts = createInitialStatusCounts();
-  let n = 0;
+  let totalRequests = 0;
   let overdue = 0;
 
-  for (const item of requests) {
-    const age = calculateRequestAgeHours(item, nowText);
-    n += 1;
+  for (const request of requests) {
+    const ageHours = calculateRequestAgeHours(request, nowText);
+    totalRequests += 1;
 
-    if (Object.hasOwn(statusCounts, item.status)) {
-      statusCounts[item.status] += 1;
+    if (Object.hasOwn(statusCounts, request.status)) {
+      statusCounts[request.status] += 1;
     }
 
-    if (isOverdueAge(age, item.status)) {
+    if (isOverdueAge(ageHours, request.status)) {
       overdue += 1;
     }
   }
 
-  return { n, statusCounts, overdue };
+  return { totalRequests, statusCounts, overdue };
 }
 
-function determinePriority(item, age) {
-  let x;
-  if (item.impact === IMPACT.HIGH) {
-    x = PRIORITY_LABELS.HIGH;
-  } else if (age >= HIGH_PRIORITY_AGE_HOURS) {
-    x = PRIORITY_LABELS.HIGH;
-  } else if (item.impact === IMPACT.MEDIUM || age >= MEDIUM_PRIORITY_AGE_HOURS) {
-    x = PRIORITY_LABELS.MEDIUM;
-  } else {
-    x = PRIORITY_LABELS.LOW;
+export function isHighPriorityRequest(request, ageHours) {
+  return (
+    request.impact === IMPACT.HIGH || ageHours >= HIGH_PRIORITY_AGE_HOURS
+  );
+}
+
+export function isMediumPriorityRequest(request, ageHours) {
+  return (
+    request.impact === IMPACT.MEDIUM || ageHours >= MEDIUM_PRIORITY_AGE_HOURS
+  );
+}
+
+export function determinePriority(request, ageHours) {
+  if (isHighPriorityRequest(request, ageHours)) {
+    return PRIORITY_LABELS.HIGH;
   }
-  return x;
+  if (isMediumPriorityRequest(request, ageHours)) {
+    return PRIORITY_LABELS.MEDIUM;
+  }
+  return PRIORITY_LABELS.LOW;
 }
 
-function toPrioritizedEntry(item, nowText) {
-  const age = calculateRequestAgeHours(item, nowText);
-  const x = determinePriority(item, age);
+function toPrioritizedEntry(request, nowText) {
+  const ageHours = calculateRequestAgeHours(request, nowText);
+  const priority = determinePriority(request, ageHours);
 
   return {
-    id: item.id,
-    priority: x,
-    priorityRank: PRIORITY_RANK[x],
-    age,
-    status: item.status,
-    title: item.title,
+    id: request.id,
+    priority,
+    priorityRank: PRIORITY_RANK[priority],
+    ageHours,
+    status: request.status,
+    title: request.title,
   };
 }
 
-function assignRequestPriorities(requests, nowText) {
-  return requests.map((item) => toPrioritizedEntry(item, nowText));
+export function assignRequestPriorities(requests, nowText) {
+  return requests.map((request) => toPrioritizedEntry(request, nowText));
 }
 
 function compareEntries(left, right) {
   if (left.priorityRank !== right.priorityRank) {
     return right.priorityRank - left.priorityRank;
   }
-  if (left.age !== right.age) {
-    return right.age - left.age;
+  if (left.ageHours !== right.ageHours) {
+    return right.ageHours - left.ageHours;
   }
   return STATUS_RANK[left.status] - STATUS_RANK[right.status];
 }
 
-function sortRequestsByPriority(entries) {
+export function sortRequestsByPriority(entries) {
   return [...entries].sort(compareEntries);
 }
 
 function formatSummaryLines(counts) {
-  const { n, statusCounts, overdue } = counts;
+  const { totalRequests, statusCounts, overdue } = counts;
   return [
     "MAINTENANCE REPORT",
-    `Total: ${n}`,
+    `Total: ${totalRequests}`,
     `${STATUS_LABELS[STATUS.OPEN]}: ${statusCounts[STATUS.OPEN]}`,
     `${STATUS_LABELS[STATUS.IN_PROGRESS]}: ${statusCounts[STATUS.IN_PROGRESS]}`,
     `${STATUS_LABELS[STATUS.BLOCKED]}: ${statusCounts[STATUS.BLOCKED]}`,
@@ -115,17 +123,17 @@ function formatSummaryLines(counts) {
   ];
 }
 
-function formatRequestLine(item) {
+function formatRequestLine(requestEntry) {
   return [
-    item.id,
-    item.priority,
-    statusLabel(item.status),
-    formatAge(item.age),
-    item.title,
+    requestEntry.id,
+    requestEntry.priority,
+    getStatusLabel(requestEntry.status),
+    formatAge(requestEntry.ageHours),
+    requestEntry.title,
   ].join(" | ");
 }
 
-function formatMaintenanceReport(counts, sortedEntries) {
+export function formatMaintenanceReport(counts, sortedEntries) {
   const summaryLines = formatSummaryLines(counts);
   const requestLines = sortedEntries.map(formatRequestLine);
   return [...summaryLines, ...requestLines].join("\n").trimEnd();
@@ -137,7 +145,7 @@ export function buildMaintenanceReport(requests, nowText) {
   }
 
   const counts = countRequests(requests, nowText);
-  const d = assignRequestPriorities(requests, nowText);
-  const sortedEntries = sortRequestsByPriority(d);
+  const prioritizedRequests = assignRequestPriorities(requests, nowText);
+  const sortedEntries = sortRequestsByPriority(prioritizedRequests);
   return formatMaintenanceReport(counts, sortedEntries);
 }
